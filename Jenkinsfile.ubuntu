@@ -1,0 +1,43 @@
+
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'NodeJS'
+    }
+
+    stages {
+        stage('Clonacion') {
+            steps {
+                echo 'Descargando el proyecto desde GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Instalacion') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('Pruebas') {
+            steps {
+                sh 'npm test'
+            }
+        }
+
+        stage('Construccion') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+
+        stage('Despliegue') {
+            steps {
+                sh 'mkdir -p despliegue'
+                sh 'cp dist/app.js despliegue/app.js'
+                echo 'Despliegue local completado'
+            }
+        }
+    }
+}
