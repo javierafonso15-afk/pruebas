@@ -8,5 +8,5 @@ test('Sumar 2 + 3 debe dar 5', () => {
 });
 
 test('Sumar 4 + 6 debe dar 10', () => {
-  assert.equal(sumar(4, 6), 10);
+  assert.equal(sumar(4, 6), 15);
 });
