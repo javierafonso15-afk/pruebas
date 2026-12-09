@@ -1,0 +1,12 @@
+
+{
+  "name": "pruebas",
+  "version": "1.0.0",
+  "description": "Proyecto de pruebas con Jenkins",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "start": "node app.js"
+  }
+}
